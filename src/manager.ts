@@ -101,6 +101,10 @@ $('list').onclick = async e => {
       return
     case 'open':
       return void open(url(o, s), '_blank')
+    case 'cam':
+      o.cam = !o.cam
+      preview[o.id] = 'live'
+      return save()
     case 'reroll':
       o.seed = hash(o.game + Date.now())
       Object.assign(o, style(o.seed))
@@ -133,7 +137,7 @@ function render() {
             ${SCENES.map(x => `<button class="tab ${x === s ? 'active' : ''}" data-act="scene" data-scene="${x}" data-id="${o.id}">${LABELS[x]}</button>`).join('')}
           </div>
           <div class="flex flex-wrap gap-2">
-            ${btn('copy', `Copy “${LABELS[s]}” URL`)}${btn('open', 'Open')}${btn('reroll', 'Reroll style')}${btn('delete', 'Delete')}
+            ${btn('copy', `Copy “${LABELS[s]}” URL`)}${btn('open', 'Open')}${btn('cam', `Facecam: ${o.cam ? 'On' : 'Off'}`)}${btn('reroll', 'Reroll style')}${btn('delete', 'Delete')}
           </div>
         </div>
       </article>`

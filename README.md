@@ -31,7 +31,8 @@ Open http://localhost:5173.
 1. **Settings** (top right) → paste your RAWG key (stored only in your browser).
 2. Type a **game name** and optionally your **channel name / tagline** → **Generate**.
 3. Each overlay has 4 scenes: **In-Game** (transparent frame + webcam border + ticker),
-   **Starting Soon**, **Be Right Back**, **Thanks for Watching**.
+   **Starting Soon**, **Be Right Back**, **Thanks for Watching**. The webcam frame is off by
+   default — click **Facecam: Off** to turn it on (re-copy the In-Game URL afterwards).
 4. Don't like the look? **Reroll style** picks a new animation, font and layout.
 5. Pick a scene tab → **Copy URL**.
 

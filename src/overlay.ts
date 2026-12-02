@@ -118,9 +118,11 @@ function fullScene(o: Overlay, scene: Exclude<Scene, 'live'>) {
 function liveScene(o: Overlay) {
   const corners = el('div', 'ov-corners')
   for (let i = 0; i < 4; i++) el('i', '', '', corners)
-  const cam = el('div', `ov-cam pos-${o.layout}`)
-  el('div', 'ov-cam-ring', '', cam)
-  if (o.title) el('span', 'ov-cam-label', o.title, cam)
+  if (o.cam) {
+    const cam = el('div', `ov-cam pos-${o.layout}`)
+    el('div', 'ov-cam-ring', '', cam)
+    if (o.title) el('span', 'ov-cam-label', o.title, cam)
+  }
   const lower = el('div', 'ov-lower')
   el('span', 'ov-chip', 'LIVE', lower)
   el('b', '', o.game, lower)

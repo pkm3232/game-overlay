@@ -29,6 +29,7 @@ export interface Overlay {
   effect: Effect
   font: string
   layout: number // 0..2
+  cam?: boolean // show facecam frame on the In-Game scene (off by default)
 }
 
 export function hash(s: string): number {
