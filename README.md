@@ -1,15 +1,21 @@
 # Overlay Forge
 
 Generate animated, game-themed stream overlays from just a game name. Overlays scale to any
-resolution (720p → 4K, ultrawide) and work as an OBS **Browser Source**. 100% free, runs locally.
+resolution (720p → 4K, ultrawide) and work as an OBS **Browser Source**. 100% free.
+
+**Use it online — nothing to install:** https://pkm3232.github.io/game-overlay/
+
+Every push to `main` redeploys it via GitHub Actions (one-time setup: repo **Settings → Pages →
+Source: GitHub Actions**). Overlay links from the hosted site work in OBS with nothing running on your PC.
 
 ## What you need
 
-- [Node.js](https://nodejs.org) LTS (v22.6+)
 - [OBS Studio](https://obsproject.com) (free) — or any app that supports browser sources
 - *Optional but recommended:* a free [RAWG API key](https://rawg.io/apidocs) for game art, genres and colours matched to the game
+  (sign up at rawg.io → apidocs → **Get API Key**)
+- [Node.js](https://nodejs.org) LTS (v22.6+) — only to run or develop it locally
 
-## Setup
+## Local setup (optional)
 
 ```bash
 git clone https://github.com/pkm3232/game-overlay.git
@@ -36,9 +42,8 @@ Open http://localhost:5173.
 3. Done — the overlay adapts to whatever size you set. For **In-Game**, place your webcam
    source inside the glowing frame.
 
-> The dev server (`npm run dev`) must be running while OBS uses the overlay.
-> Prefer no terminal? Run `npm run build` and host the `dist/` folder anywhere static
-> (e.g. GitHub Pages) — URLs are self-contained, so no server logic is needed.
+> Using localhost links? Then `npm run dev` must be running while OBS uses the overlay —
+> use the hosted site instead to avoid that.
 
 ## How it works
 
