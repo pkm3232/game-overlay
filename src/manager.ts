@@ -126,7 +126,7 @@ function render() {
         const btn = (act: string, label: string) => `<button class="btn" data-act="${act}" data-id="${o.id}">${label}</button>`
         return `
       <article class="rounded-xl bg-zinc-900 border border-zinc-800 overflow-hidden">
-        <div class="aspect-video checker"><iframe src="${esc(url(o, s))}" class="w-full h-full" title="${esc(o.game)} preview"></iframe></div>
+        <div class="aspect-video checker"><iframe src="${esc(url(o, s).replace('#', `&v=${Date.now()}#`))}" class="w-full h-full" title="${esc(o.game)} preview"></iframe></div>
         <div class="p-4 space-y-3">
           <div class="flex items-center gap-2">
             <h2 class="font-semibold flex-1 truncate">${esc(o.game)}</h2>
